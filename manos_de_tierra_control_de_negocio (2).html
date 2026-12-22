@@ -1,0 +1,1824 @@
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- Google Fonts: Inter -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<!-- Chart.js CDN para gráficos -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: { sans: ['Inter', 'sans-serif'] },
+        colors: {
+          bosque: {
+            50: '#f2f7f1',
+            100: '#e2eee0',
+            200: '#c5ddc2',
+            500: '#3A7D44',
+            600: '#2D5A27',
+            700: '#23471f',
+            800: '#1b3718',
+          },
+          tierra: {
+            50: '#F9F7F2',
+            100: '#f0ece2',
+            200: '#e2dac9',
+            300: '#cbc0a9',
+            600: '#6b6356',
+            800: '#332e26',
+            900: '#211e18',
+          },
+          terracota: {
+            50: '#fbf3f0',
+            100: '#f6e2dc',
+            200: '#ecc5b9',
+            500: '#C86D51',
+            600: '#b3573c',
+            700: '#94442e',
+          }
+        }
+      }
+    }
+  };
+</script>
+<style>
+  #manos-de-tierra-app {
+    font-family: 'Inter', sans-serif;
+    background-color: #F9F7F2;
+    color: #332e26;
+  }
+  #manos-de-tierra-app ::-webkit-scrollbar { width: 6px; height: 6px; }
+  #manos-de-tierra-app ::-webkit-scrollbar-track { background: #f0ece2; }
+  #manos-de-tierra-app ::-webkit-scrollbar-thumb { background: #cbc0a9; border-radius: 9999px; }
+  #manos-de-tierra-app ::-webkit-scrollbar-thumb:hover { background: #3A7D44; }
+  .fade-in { animation: fadeIn 0.2s ease-out; }
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  /* Estilos limpios solo para impresión de boleta */
+  @media print {
+    body * { visibility: hidden !important; }
+    #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+    #receiptPrintArea {
+      position: fixed !important;
+      left: 50% !important;
+      top: 20px !important;
+      transform: translateX(-50%) !important;
+      width: 340px !important;
+      max-width: 95% !important;
+      box-shadow: none !important;
+      border: 1px dashed #9ca3af !important;
+      background: #ffffff !important;
+      padding: 20px !important;
+    }
+    .no-print { display: none !important; }
+  }
+</style>
+
+<div id="manos-de-tierra-app" class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Chart.js CDN para gráficos -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            bosque: {
+              50: '#f2f7f1',
+              100: '#e2eee0',
+              200: '#c5ddc2',
+              500: '#3A7D44',
+              600: '#2D5A27',
+              700: '#23471f',
+              800: '#1b3718',
+            },
+            tierra: {
+              50: '#F9F7F2',
+              100: '#f0ece2',
+              200: '#e2dac9',
+              300: '#cbc0a9',
+              600: '#6b6356',
+              800: '#332e26',
+              900: '#211e18',
+            },
+            terracota: {
+              50: '#fbf3f0',
+              100: '#f6e2dc',
+              200: '#ecc5b9',
+              500: '#C86D51',
+              600: '#b3573c',
+              700: '#94442e',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F9F7F2;
+      color: #332e26;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #f0ece2; }
+    ::-webkit-scrollbar-thumb { background: #cbc0a9; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #3A7D44; }
+    .fade-in { animation: fadeIn 0.2s ease-out; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Estilos limpios solo para impresión de boleta */
+    @media print {
+      body * { visibility: hidden !important; }
+      #receiptPrintArea, #receiptPrintArea * { visibility: visible !important; }
+      #receiptPrintArea {
+        position: fixed !important;
+        left: 50% !important;
+        top: 20px !important;
+        transform: translateX(-50%) !important;
+        width: 340px !important;
+        max-width: 95% !important;
+        box-shadow: none !important;
+        border: 1px dashed #9ca3af !important;
+        background: #ffffff !important;
+        padding: 20px !important;
+      }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col md:flex-row overflow-x-hidden">
+
+  <!-- ===================== BARRA LATERAL / SUPERIOR MÓVIL ===================== -->
+  <aside class="w-full md:w-64 bg-white border-b md:border-b-0 md:border-r border-tierra-200 flex-shrink-0 flex flex-col md:min-h-screen sticky top-0 z-30 no-print">
+    <!-- Identidad de marca -->
+    <div class="px-5 py-4 md:py-6 flex items-center justify-between border-b border-tierra-100">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-bosque-600 text-white flex items-center justify-center shadow-sm flex-shrink-0">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22V12" />
+            <path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8Z" />
+            <path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8Z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-bold text-bosque-700 leading-tight text-base">Manos de Tierra</h1>
+          <p class="text-[11px] font-medium text-tierra-600">Verduras · Feria y Pedidos</p>
+        </div>
+      </div>
+      <button id="mobileMenuBtn" class="md:hidden p-2 rounded-lg text-tierra-600 hover:bg-tierra-100" aria-label="Abrir menú">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Navegación principal -->
+    <nav id="sidebarNav" class="hidden md:flex flex-col flex-1 p-3 gap-1">
+      <button data-tab="dashboard" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>
+        Resumen
+      </button>
+      <button data-tab="pedidos" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z" /></svg>
+        Pedidos
+        <span id="navOrdersBadge" class="hidden ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-bosque-100 text-bosque-700">0</span>
+      </button>
+      <button data-tab="ventas" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+        Ingresos y Ventas
+        <span id="navFiadoBadge" class="hidden ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-terracota-100 text-terracota-700">0</span>
+      </button>
+      <button data-tab="gastos" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z" /></svg>
+        Gastos y Egresos
+      </button>
+      <button data-tab="inventario" class="nav-btn flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all text-left">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 7.5l-.625 10.632a2.25 2.25 0 01-2.247 2.118H6.622a2.25 2.25 0 01-2.247-2.118L3.75 7.5M10 11.25h4M3.375 7.5h17.25c.621 0 1.125-.504 1.125-1.125v-1.5c0-.621-.504-1.125-1.125-1.125H3.375c-.621 0-1.125.504-1.125 1.125v1.5c0 .621.504 1.125 1.125 1.125z" /></svg>
+        Productos / Stock
+        <span id="navLowStockBadge" class="hidden ml-auto text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">0</span>
+      </button>
+
+      <!-- Herramientas de datos al pie -->
+      <div class="mt-auto pt-4 border-t border-tierra-100 space-y-2">
+        <p class="px-3 text-[11px] font-semibold uppercase tracking-wider text-tierra-600/80">Respaldo y Datos</p>
+        <div class="grid grid-cols-2 gap-1.5 px-1">
+          <button id="exportJsonBtn" class="text-xs font-medium py-2 px-2 rounded-lg bg-tierra-100 hover:bg-bosque-50 hover:text-bosque-700 text-tierra-800 transition-colors">
+            Exportar JSON
+          </button>
+          <button id="exportCsvBtn" class="text-xs font-medium py-2 px-2 rounded-lg bg-tierra-100 hover:bg-bosque-50 hover:text-bosque-700 text-tierra-800 transition-colors">
+            Exportar CSV
+          </button>
+        </div>
+        <div class="px-1">
+          <label for="importJsonInput" class="block w-full text-center cursor-pointer text-xs font-medium py-2 px-2 rounded-lg border border-dashed border-tierra-300 hover:border-bosque-500 hover:bg-bosque-50 hover:text-bosque-700 text-tierra-800 transition-colors">
+            Importar respaldo JSON
+          </label>
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+        <button id="clearDemoBtn" class="w-full text-[11px] text-tierra-600 hover:text-terracota-600 py-1.5 px-3 rounded-lg hover:bg-terracota-50 transition-colors text-left">
+          Limpiar datos y empezar de cero
+        </button>
+      </div>
+    </nav>
+  </aside>
+
+  <!-- ===================== CONTENIDO PRINCIPAL ===================== -->
+  <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-6 no-print">
+
+    <!-- ==================== 1. DASHBOARD / RESUMEN ==================== -->
+    <section id="tab-dashboard" class="tab-section fade-in space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="text-2xl font-bold text-tierra-900">Resumen del Negocio</h2>
+          <p class="text-sm text-tierra-600" id="currentMonthLabel">Control financiero del mes</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="switchTab('pedidos')" class="px-4 py-2 rounded-xl bg-white hover:bg-bosque-50 text-bosque-700 border border-bosque-200 text-sm font-medium transition-colors">
+            + Nuevo Pedido
+          </button>
+          <button onclick="switchTab('ventas')" class="px-4 py-2 rounded-xl bg-bosque-500 hover:bg-bosque-600 text-white text-sm font-medium shadow-sm transition-colors">
+            + Registrar Venta
+          </button>
+          <button onclick="switchTab('gastos')" class="px-4 py-2 rounded-xl bg-white hover:bg-tierra-100 text-tierra-800 border border-tierra-200 text-sm font-medium transition-colors">
+            + Gasto
+          </button>
+        </div>
+      </div>
+
+      <!-- Tarjetas KPI -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-tierra-600 uppercase tracking-wide">Ventas del mes</span>
+            <span class="w-8 h-8 rounded-lg bg-bosque-50 text-bosque-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18L9 11.25l4.306 4.307a11.95 11.95 0 015.814-5.519l2.74-1.22m0 0l-5.94-2.28m5.94 2.28l-2.28 5.941" /></svg>
+            </span>
+          </div>
+          <p id="kpiVentas" class="text-2xl font-bold text-tierra-900">$0</p>
+          <p id="kpiVentasCount" class="text-xs text-tierra-600 mt-1">0 ventas este mes</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-tierra-600 uppercase tracking-wide">Gastos del mes</span>
+            <span class="w-8 h-8 rounded-lg bg-terracota-50 text-terracota-500 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6L9 12.75l4.286-4.286a11.948 11.948 0 014.306 6.43l.776 2.898m0 0l3.182-5.511m-3.182 5.51l-5.511-3.181" /></svg>
+            </span>
+          </div>
+          <p id="kpiGastos" class="text-2xl font-bold text-tierra-900">$0</p>
+          <p id="kpiGastosCount" class="text-xs text-tierra-600 mt-1">0 gastos este mes</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-tierra-600 uppercase tracking-wide">Ganancia Neta</span>
+            <span class="w-8 h-8 rounded-lg bg-tierra-100 text-tierra-800 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33" /></svg>
+            </span>
+          </div>
+          <p id="kpiGanancia" class="text-2xl font-bold text-tierra-900">$0</p>
+          <p id="kpiMargen" class="text-xs text-tierra-600 mt-1">Ventas menos gastos</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm cursor-pointer hover:border-bosque-500 transition-colors" onclick="switchTab('pedidos')">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-tierra-600 uppercase tracking-wide">Pedidos Pendientes</span>
+            <span class="w-8 h-8 rounded-lg bg-bosque-50 text-bosque-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0A2.251 2.251 0 0113.5 2.25H15" /></svg>
+            </span>
+          </div>
+          <p id="kpiPendingOrders" class="text-2xl font-bold text-bosque-700">0</p>
+          <p id="kpiPendingOrdersAmount" class="text-xs text-tierra-600 mt-1">$0 por entregar</p>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm cursor-pointer hover:border-amber-400 transition-colors" onclick="switchTab('inventario')">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-medium text-tierra-600 uppercase tracking-wide">Stock Bajo</span>
+            <span class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+            </span>
+          </div>
+          <p id="kpiStockAlertCount" class="text-2xl font-bold text-tierra-900">0</p>
+          <p id="kpiProductos" class="text-xs text-tierra-600 mt-1">de 0 productos</p>
+        </div>
+      </div>
+
+      <!-- Alertas combinadas -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div id="lowStockBanner" class="hidden rounded-2xl border border-amber-200 bg-amber-50/90 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z" /></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-amber-900">Verduras con stock bajo o agotado</p>
+              <p id="lowStockListText" class="text-xs text-amber-800 mt-0.5"></p>
+            </div>
+          </div>
+          <button onclick="switchTab('inventario')" class="text-xs font-semibold text-amber-900 bg-white border border-amber-200 px-3 py-1.5 rounded-lg hover:bg-amber-100 transition-colors self-start sm:self-center whitespace-nowrap">
+            Ver stock
+          </button>
+        </div>
+
+        <div id="fiadoBanner" class="hidden rounded-2xl border border-terracota-200 bg-terracota-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-lg bg-terracota-100 text-terracota-700 flex items-center justify-center flex-shrink-0 mt-0.5">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+            </div>
+            <div>
+              <p class="text-sm font-semibold text-terracota-700">Cuentas por cobrar (Fiados)</p>
+              <p id="fiadoSummaryText" class="text-xs text-terracota-600 mt-0.5"></p>
+            </div>
+          </div>
+          <button onclick="verFiadosPendientes()" class="text-xs font-semibold text-terracota-700 bg-white border border-terracota-200 px-3 py-1.5 rounded-lg hover:bg-terracota-100 transition-colors self-start sm:self-center whitespace-nowrap">
+            Ver fiados
+          </button>
+        </div>
+      </div>
+
+      <!-- Gráfico + Últimos movimientos -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm">
+          <div class="mb-4">
+            <h3 class="font-semibold text-tierra-900">Ingresos vs. Gastos</h3>
+            <p class="text-xs text-tierra-600">Comparativa de los últimos 6 meses</p>
+          </div>
+          <div class="relative h-64 w-full">
+            <canvas id="financeChart"></canvas>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm flex flex-col">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-semibold text-tierra-900">Últimos movimientos</h3>
+            <span class="text-[11px] text-tierra-600">Recientes</span>
+          </div>
+          <div id="recentMovements" class="space-y-2.5 flex-1 overflow-y-auto max-h-64 pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. PEDIDOS ==================== -->
+    <section id="tab-pedidos" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-tierra-900">Pedidos de Clientes</h2>
+        <p class="text-sm text-tierra-600">Anota los encargos con todas las verduras del cliente. Al marcar como <b>Entregado</b> se registra automáticamente la venta, se descuenta el stock y puedes emitir la boleta.</p>
+      </div>
+
+      <!-- Formulario Pedido Multi-producto -->
+      <form id="orderForm" class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="orderFormTitle" class="font-semibold text-tierra-900 text-sm">Crear nuevo pedido</h3>
+          <button type="button" id="cancelOrderEditBtn" class="hidden text-xs text-tierra-600 hover:text-tierra-900 underline">Cancelar edición</button>
+        </div>
+        <input type="hidden" id="editOrderId" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Nombre del cliente *</label>
+            <input type="text" id="orderCustomer" required placeholder="Ej: Sra. Marta González" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Teléfono / Nota (opcional)</label>
+            <input type="text" id="orderNote" placeholder="Ej: +56 9 1234 5678 · Entregar tarde" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Fecha de entrega</label>
+            <input type="date" id="orderDate" required class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+        </div>
+
+        <!-- Selector rápido para agregar verduras al pedido -->
+        <div class="p-3.5 rounded-xl bg-tierra-50 border border-tierra-200/80 space-y-3">
+          <p class="text-xs font-semibold text-tierra-800">Agregar verduras al pedido</p>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-6">
+              <label class="block text-[11px] text-tierra-600 mb-1">Producto</label>
+              <select id="orderProductSelect" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40"></select>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-tierra-600 mb-1">Cantidad <span id="orderUnitHint" class="text-bosque-600 font-semibold"></span></label>
+              <input type="number" id="orderQtyInput" min="0.01" step="0.01" value="1" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-tierra-600 mb-1">Precio (CLP)</label>
+              <input type="number" id="orderPriceInput" min="0" step="1" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" id="addOrderItemBtn" class="w-full py-2 px-3 rounded-xl bg-bosque-600 hover:bg-bosque-700 text-white text-sm font-medium transition-colors">
+                + Agregar
+              </button>
+            </div>
+          </div>
+
+          <!-- Lista de verduras agregadas -->
+          <div id="orderCartList" class="divide-y divide-tierra-200/70"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-tierra-200">
+            <span class="text-xs font-semibold text-tierra-600 uppercase">Total del pedido</span>
+            <span id="orderCartTotal" class="text-lg font-bold text-bosque-700">$0</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" id="orderSubmitBtn" class="px-5 py-2.5 rounded-xl bg-bosque-500 hover:bg-bosque-600 text-white text-sm font-medium shadow-sm transition-colors">
+            Guardar Pedido
+          </button>
+        </div>
+      </form>
+
+      <!-- Filtros y lista de pedidos -->
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 justify-between">
+          <input type="text" id="ordersSearch" placeholder="Buscar por cliente o verdura..." class="w-full sm:w-72 px-3 py-2 rounded-xl border border-tierra-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          <select id="ordersStatusFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+            <option value="">Todos los estados</option>
+            <option value="Pendiente">Pendiente</option>
+            <option value="Listo">Listo para entregar</option>
+            <option value="Entregado">Entregado</option>
+          </select>
+        </div>
+        <div id="ordersList" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INGRESOS Y VENTAS ==================== -->
+    <section id="tab-ventas" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-tierra-900">Ingresos y Ventas</h2>
+        <p class="text-sm text-tierra-600">Agrega varios productos en una misma venta, indica si fue <b>Efectivo</b>, <b>Transferencia</b> o <b>Tarjeta</b>, y genera tu <b>boleta</b> al instante.</p>
+      </div>
+
+      <!-- Formulario de Venta Multi-producto -->
+      <form id="saleForm" class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm space-y-4">
+        <h3 class="font-semibold text-tierra-900 text-sm">Registrar nueva venta</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Fecha</label>
+            <input type="date" id="saleDate" required class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Origen / Canal</label>
+            <select id="saleOrigin" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="Venta en Feria">Venta en Feria</option>
+              <option value="Pedido">Pedido</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Método de pago</label>
+            <select id="salePaymentMethod" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Estado de pago</label>
+            <select id="saleStatus" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="Pagado">Pagado</option>
+              <option value="Fiado">Fiado / Por cobrar</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Cliente (opcional)</label>
+            <input type="text" id="saleCustomer" placeholder="Ej: Venta feria / Sra. Rosa" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+        </div>
+
+        <!-- Carrito dinámico de productos -->
+        <div class="p-3.5 rounded-xl bg-tierra-50 border border-tierra-200/80 space-y-3">
+          <p class="text-xs font-semibold text-tierra-800">Productos de la venta</p>
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-end">
+            <div class="sm:col-span-5">
+              <label class="block text-[11px] text-tierra-600 mb-1">Producto del inventario</label>
+              <select id="saleProductSelect" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40"></select>
+            </div>
+            <div class="sm:col-span-2 hidden" id="saleCustomNameWrap">
+              <label class="block text-[11px] text-tierra-600 mb-1">Nombre</label>
+              <input type="text" id="saleCustomName" placeholder="Ej: Malla limón" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white" />
+            </div>
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] text-tierra-600 mb-1">Cantidad <span id="saleUnitHint" class="text-bosque-600 font-semibold"></span></label>
+              <input type="number" id="saleQty" min="0.01" step="0.01" value="1" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+            <div class="sm:col-span-3">
+              <label class="block text-[11px] text-tierra-600 mb-1">Precio unitario (CLP)</label>
+              <input type="number" id="saleUnitPrice" min="0" step="1" placeholder="1500" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="button" id="addSaleItemBtn" class="w-full py-2 px-3 rounded-xl bg-bosque-600 hover:bg-bosque-700 text-white text-sm font-medium transition-colors">
+                + Agregar
+              </button>
+            </div>
+          </div>
+
+          <div id="saleCartList" class="divide-y divide-tierra-200/70"></div>
+          <div class="flex items-center justify-between pt-2 border-t border-tierra-200">
+            <span class="text-xs font-semibold text-tierra-600 uppercase">Total de la venta</span>
+            <span id="saleCartTotal" class="text-xl font-bold text-bosque-700">$0</span>
+          </div>
+        </div>
+
+        <div class="flex justify-end">
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-bosque-500 hover:bg-bosque-600 text-white text-sm font-medium shadow-sm transition-colors">
+            Guardar Venta y Generar Boleta
+          </button>
+        </div>
+      </form>
+
+      <!-- Filtros y tabla de ventas -->
+      <div class="bg-white rounded-2xl border border-tierra-200/80 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-tierra-100 flex flex-col lg:flex-row gap-3 justify-between">
+          <input type="text" id="salesSearch" placeholder="Buscar por producto, cliente o folio..." class="w-full lg:w-64 px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          <div class="flex flex-wrap gap-2">
+            <select id="salesMethodFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="">Todos los pagos</option>
+              <option value="Efectivo">Efectivo</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="Tarjeta">Tarjeta</option>
+            </select>
+            <select id="salesStatusFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="">Todos los estados</option>
+              <option value="Pagado">Pagado</option>
+              <option value="Fiado">Fiado</option>
+            </select>
+            <input type="month" id="salesMonthFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-tierra-50 text-tierra-600 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-medium">Folio / Fecha</th>
+                <th class="px-4 py-3 font-medium">Detalle / Cliente</th>
+                <th class="px-4 py-3 font-medium">Canal</th>
+                <th class="px-4 py-3 font-medium">Pago</th>
+                <th class="px-4 py-3 font-medium">Estado</th>
+                <th class="px-4 py-3 font-medium text-right">Total</th>
+                <th class="px-4 py-3 font-medium text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="salesTableBody" class="divide-y divide-tierra-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. GASTOS Y EGRESOS ==================== -->
+    <section id="tab-gastos" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-tierra-900">Gastos y Egresos</h2>
+        <p class="text-sm text-tierra-600">Lleva el control de compras en mayorista, fletes, bolsas, semillas, feria y otros costos.</p>
+      </div>
+
+      <form id="expenseForm" class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="expenseFormTitle" class="font-semibold text-tierra-900 text-sm">Registrar nuevo gasto</h3>
+          <button type="button" id="cancelExpenseEditBtn" class="hidden text-xs text-tierra-600 hover:text-tierra-900 underline">Cancelar edición</button>
+        </div>
+        <input type="hidden" id="editExpenseId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Fecha</label>
+            <input type="date" id="expenseDate" required class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Descripción</label>
+            <input type="text" id="expenseDesc" required placeholder="Ej: Compra malla de papas en feria" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Categoría</label>
+            <select id="expenseCategory" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="Compra de mercadería / Mayorista">Compra de mercadería / Mayorista</option>
+              <option value="Semillas e insumos">Semillas e insumos</option>
+              <option value="Envases y bolsas">Envases y bolsas</option>
+              <option value="Transporte / Flete / Bencina">Transporte / Flete / Bencina</option>
+              <option value="Puesto / Feria / Permiso">Puesto / Feria / Permiso</option>
+              <option value="Servicios / Agua / Riego">Servicios / Agua / Riego</option>
+              <option value="Otros">Otros</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Monto (CLP)</label>
+            <input type="number" id="expenseAmount" min="0" step="1" required placeholder="25000" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" id="expenseSubmitBtn" class="px-5 py-2.5 rounded-xl bg-terracota-500 hover:bg-terracota-600 text-white text-sm font-medium shadow-sm transition-colors">
+            Guardar Gasto
+          </button>
+        </div>
+      </form>
+
+      <div class="bg-white rounded-2xl border border-tierra-200/80 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-tierra-100 flex flex-col sm:flex-row gap-3 justify-between">
+          <input type="text" id="expensesSearch" placeholder="Buscar gasto..." class="w-full sm:w-64 px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          <div class="flex flex-wrap gap-2">
+            <select id="expensesCategoryFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="">Todas las categorías</option>
+              <option value="Compra de mercadería / Mayorista">Compra de mercadería / Mayorista</option>
+              <option value="Semillas e insumos">Semillas e insumos</option>
+              <option value="Envases y bolsas">Envases y bolsas</option>
+              <option value="Transporte / Flete / Bencina">Transporte / Flete / Bencina</option>
+              <option value="Puesto / Feria / Permiso">Puesto / Feria / Permiso</option>
+              <option value="Servicios / Agua / Riego">Servicios / Agua / Riego</option>
+              <option value="Otros">Otros</option>
+            </select>
+            <input type="month" id="expensesMonthFilter" class="px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-tierra-50 text-tierra-600 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-medium">Fecha</th>
+                <th class="px-4 py-3 font-medium">Descripción</th>
+                <th class="px-4 py-3 font-medium">Categoría</th>
+                <th class="px-4 py-3 font-medium text-right">Monto</th>
+                <th class="px-4 py-3 font-medium text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="expensesTableBody" class="divide-y divide-tierra-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. PRODUCTOS / INVENTARIO (SIMPLIFICADO) ==================== -->
+    <section id="tab-inventario" class="tab-section hidden fade-in space-y-6">
+      <div>
+        <h2 class="text-2xl font-bold text-tierra-900">Productos y Stock</h2>
+        <p class="text-sm text-tierra-600">Administra tus verduras con su unidad, stock disponible (admite decimales como 0.5 kg) y valor de venta.</p>
+      </div>
+
+      <form id="productForm" class="bg-white rounded-2xl p-5 border border-tierra-200/80 shadow-sm space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 id="productFormTitle" class="font-semibold text-tierra-900 text-sm">Agregar verdura / producto</h3>
+          <button type="button" id="cancelEditBtn" class="hidden text-xs text-tierra-600 hover:text-tierra-900 underline">Cancelar edición</button>
+        </div>
+        <input type="hidden" id="editProductId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="lg:col-span-2">
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Nombre del producto</label>
+            <input type="text" id="prodName" required placeholder="Ej: Lechuga costina" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Unidad</label>
+            <select id="prodUnit" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+              <option value="kg">kg</option>
+              <option value="unidad">unidad</option>
+              <option value="atado">atado</option>
+              <option value="bandeja">bandeja</option>
+              <option value="malla">malla</option>
+              <option value="saco">saco</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-tierra-600 mb-1">Valor de venta (CLP)</label>
+            <input type="number" id="prodPrice" min="0" step="1" required placeholder="1200" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-xs font-medium text-tierra-600 mb-1">Stock</label>
+              <input type="number" id="prodStock" min="0" step="0.1" required placeholder="10" class="w-full px-2 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-tierra-600 mb-1">Mín. alerta</label>
+              <input type="number" id="prodMinStock" min="0" step="0.1" value="3" class="w-full px-2 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+            </div>
+          </div>
+        </div>
+        <div class="flex justify-end">
+          <button type="submit" id="productSubmitBtn" class="px-5 py-2.5 rounded-xl bg-bosque-500 hover:bg-bosque-600 text-white text-sm font-medium shadow-sm transition-colors">
+            Guardar Producto
+          </button>
+        </div>
+      </form>
+
+      <div class="bg-white rounded-2xl border border-tierra-200/80 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-tierra-100">
+          <input type="text" id="inventorySearch" placeholder="Buscar producto o unidad..." class="w-full sm:w-72 px-3 py-2 rounded-xl border border-tierra-200 text-sm focus:outline-none focus:ring-2 focus:ring-bosque-500/40" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-tierra-50 text-tierra-600 text-xs uppercase tracking-wider">
+              <tr>
+                <th class="px-4 py-3 font-medium">Producto</th>
+                <th class="px-4 py-3 font-medium">Unidad</th>
+                <th class="px-4 py-3 font-medium text-right">Valor de venta</th>
+                <th class="px-4 py-3 font-medium text-center">Stock actual</th>
+                <th class="px-4 py-3 font-medium">Estado</th>
+                <th class="px-4 py-3 font-medium text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="inventoryTableBody" class="divide-y divide-tierra-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== MODAL: BOLETA / COMPROBANTE ===================== -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[2px] p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-tierra-200 overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="p-4 border-b border-tierra-100 flex items-center justify-between no-print">
+        <h4 class="font-semibold text-tierra-900 text-sm">Comprobante de Venta</h4>
+        <button onclick="closeReceiptModal()" class="text-tierra-600 hover:text-tierra-900 text-lg leading-none px-2">&times;</button>
+      </div>
+
+      <div class="p-5 overflow-y-auto flex-1 bg-tierra-50/50">
+        <!-- Área imprimible -->
+        <div id="receiptPrintArea" class="bg-white border border-dashed border-tierra-300 rounded-xl p-5 space-y-4 text-tierra-900">
+          <div class="text-center border-b border-dashed border-tierra-200 pb-3">
+            <div class="w-10 h-10 rounded-full bg-bosque-600 text-white mx-auto flex items-center justify-center mb-2">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22V12" /><path d="M12 12C12 7 7 4 3 4c0 5 3 8 9 8Z" /><path d="M12 12c0-5 5-8 9-8 0 5-3 8-9 8Z" />
+              </svg>
+            </div>
+            <h3 class="font-bold text-lg text-bosque-700 leading-tight">MANOS DE TIERRA</h3>
+            <p class="text-[11px] text-tierra-600">Verduras Frescas · Feria y Pedidos</p>
+            <p id="rcpFolio" class="text-xs font-semibold text-tierra-800 mt-1">Boleta N° 0001</p>
+          </div>
+
+          <div class="text-xs space-y-1 text-tierra-600">
+            <div class="flex justify-between"><span>Fecha:</span><span id="rcpDate" class="font-medium text-tierra-900"></span></div>
+            <div class="flex justify-between"><span>Cliente:</span><span id="rcpCustomer" class="font-medium text-tierra-900"></span></div>
+            <div class="flex justify-between"><span>Origen:</span><span id="rcpOrigin" class="font-medium text-tierra-900"></span></div>
+            <div class="flex justify-between"><span>Pago:</span><span id="rcpPayment" class="font-medium text-tierra-900"></span></div>
+            <div class="flex justify-between"><span>Estado:</span><span id="rcpStatus" class="font-medium text-tierra-900"></span></div>
+          </div>
+
+          <div class="border-t border-b border-dashed border-tierra-200 py-3 space-y-2">
+            <div class="flex justify-between text-[10px] font-bold uppercase text-tierra-600">
+              <span>Detalle</span>
+              <span>Subtotal</span>
+            </div>
+            <div id="rcpItems" class="space-y-1.5 text-xs"></div>
+          </div>
+
+          <div class="flex justify-between items-center text-base font-bold">
+            <span>TOTAL</span>
+            <span id="rcpTotal" class="text-bosque-700">$0</span>
+          </div>
+
+          <p class="text-center text-[11px] text-tierra-600 pt-1">¡Gracias por preferir lo natural!<br/>Manos de Tierra 🌱</p>
+        </div>
+      </div>
+
+      <div class="p-4 border-t border-tierra-100 bg-white flex flex-wrap gap-2 justify-end no-print">
+        <button id="copyWhatsappBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-bosque-50 hover:bg-bosque-100 text-bosque-700 border border-bosque-200 transition-colors">
+          Copiar para WhatsApp
+        </button>
+        <button onclick="window.print()" class="px-4 py-2 rounded-xl text-xs font-medium bg-bosque-600 hover:bg-bosque-700 text-white transition-colors">
+          Imprimir / Guardar PDF
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: ENTREGAR PEDIDO ===================== -->
+  <div id="deliverOrderModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/40 backdrop-blur-[1px] p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-tierra-200 space-y-4">
+      <h4 class="font-semibold text-tierra-900 text-base">Confirmar entrega del pedido</h4>
+      <p id="deliverOrderInfo" class="text-sm text-tierra-600"></p>
+      <div class="space-y-3">
+        <div>
+          <label class="block text-xs font-medium text-tierra-600 mb-1">Método de pago</label>
+          <select id="deliverPaymentMethod" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia</option>
+            <option value="Tarjeta">Tarjeta</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-tierra-600 mb-1">Estado del pago</label>
+          <select id="deliverPaymentStatus" class="w-full px-3 py-2 rounded-xl border border-tierra-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-bosque-500/40">
+            <option value="Pagado">Pagado</option>
+            <option value="Fiado">Fiado / Por cobrar</option>
+          </select>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="deliverCancelBtn" class="px-4 py-2 rounded-xl text-sm font-medium text-tierra-600 hover:bg-tierra-100">Cancelar</button>
+        <button id="deliverConfirmBtn" class="px-4 py-2 rounded-xl text-sm font-medium bg-bosque-600 hover:bg-bosque-700 text-white">Entregar y emitir boleta</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== MODAL: CONFIRMACIÓN ===================== -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/30 backdrop-blur-[1px] p-4 no-print">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-tierra-200 space-y-4">
+      <h4 id="confirmTitle" class="font-semibold text-tierra-900 text-base">Confirmar acción</h4>
+      <p id="confirmMessage" class="text-sm text-tierra-600"></p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button id="confirmCancel" class="px-4 py-2 rounded-xl text-sm font-medium text-tierra-600 hover:bg-tierra-100">Cancelar</button>
+        <button id="confirmOk" class="px-4 py-2 rounded-xl text-sm font-medium bg-terracota-500 hover:bg-terracota-600 text-white">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl bg-tierra-900 text-white text-sm shadow-lg no-print"></div>
+
+  <script>
+    // ===================== UTILIDADES =====================
+    const STORAGE_KEY = 'manos_de_tierra_clean_v1';
+    const clp = (val) => '$' + Math.round(Number(val) || 0).toLocaleString('es-CL');
+    const fmtQty = (val) => Number(val || 0).toLocaleString('es-CL', { maximumFractionDigits: 2 });
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+    const todayStr = () => new Date().toISOString().split('T')[0];
+    const nowTimeStr = () => new Date().toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' });
+    const fmtFolio = (n) => 'N° ' + String(n || 1).padStart(4, '0');
+
+    const escapeHtml = (str = '') => String(str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2800);
+    }
+
+    function askConfirm(title, message, onConfirm) {
+      const modal = document.getElementById('confirmModal');
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const close = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+      document.getElementById('confirmCancel').onclick = close;
+      document.getElementById('confirmOk').onclick = () => { close(); onConfirm(); };
+    }
+
+    // ===================== ESTADO INICIAL LIMPIO =====================
+    function getEmptyState() {
+      return { nextFolio: 1, products: [], sales: [], orders: [], expenses: [] };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const empty = getEmptyState();
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(empty));
+          return empty;
+        }
+        const parsed = JSON.parse(raw);
+        parsed.products = Array.isArray(parsed.products) ? parsed.products : [];
+        parsed.sales = Array.isArray(parsed.sales) ? parsed.sales : [];
+        parsed.orders = Array.isArray(parsed.orders) ? parsed.orders : [];
+        parsed.expenses = Array.isArray(parsed.expenses) ? parsed.expenses : [];
+        parsed.nextFolio = parsed.nextFolio || (parsed.sales.length + 1);
+        return parsed;
+      } catch {
+        return getEmptyState();
+      }
+    }
+
+    let state = loadState();
+    let saleCart = [];
+    let orderCart = [];
+    let currentReceiptSale = null;
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    // ===================== NAVEGACIÓN =====================
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle('bg-bosque-50', active);
+        btn.classList.toggle('text-bosque-700', active);
+        btn.classList.toggle('text-tierra-600', !active);
+        btn.classList.toggle('hover:bg-tierra-100', !active);
+      });
+
+      if (window.innerWidth < 768) {
+        document.getElementById('sidebarNav').classList.add('hidden');
+      }
+      if (tab === 'dashboard') renderDashboard();
+    }
+
+    window.verFiadosPendientes = () => {
+      document.getElementById('salesStatusFilter').value = 'Fiado';
+      document.getElementById('salesMonthFilter').value = '';
+      renderSales();
+      switchTab('ventas');
+    };
+
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+    document.getElementById('mobileMenuBtn').addEventListener('click', () => {
+      document.getElementById('sidebarNav').classList.toggle('hidden');
+    });
+
+    // ===================== DASHBOARD =====================
+    let financeChart = null;
+    function renderDashboard() {
+      const now = new Date();
+      const currentMonthKey = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+      const monthName = now.toLocaleDateString('es-CL', { month: 'long', year: 'numeric' });
+      document.getElementById('currentMonthLabel').textContent = `Resumen financiero · ${monthName.charAt(0).toUpperCase() + monthName.slice(1)}`;
+
+      const monthSales = state.sales.filter(s => (s.date || '').startsWith(currentMonthKey));
+      const monthExpenses = state.expenses.filter(e => (e.date || '').startsWith(currentMonthKey));
+
+      const totalSales = monthSales.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const totalExpenses = monthExpenses.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const profit = totalSales - totalExpenses;
+
+      document.getElementById('kpiVentas').textContent = clp(totalSales);
+      document.getElementById('kpiVentasCount').textContent = `${monthSales.length} venta${monthSales.length === 1 ? '' : 's'} este mes`;
+      document.getElementById('kpiGastos').textContent = clp(totalExpenses);
+      document.getElementById('kpiGastosCount').textContent = `${monthExpenses.length} gasto${monthExpenses.length === 1 ? '' : 's'} este mes`;
+
+      const profitEl = document.getElementById('kpiGanancia');
+      profitEl.textContent = (profit < 0 ? '-' : '') + clp(Math.abs(profit));
+      profitEl.className = `text-2xl font-bold ${profit >= 0 ? 'text-bosque-600' : 'text-terracota-600'}`;
+      document.getElementById('kpiMargen').textContent = totalSales > 0 ? `Margen: ${Math.round((profit / totalSales) * 100)}%` : 'Sin ventas este mes';
+
+      const pendingOrders = state.orders.filter(o => o.status !== 'Entregado');
+      const pendingOrdersTotal = pendingOrders.reduce((a, b) => a + Number(b.total || 0), 0);
+      document.getElementById('kpiPendingOrders').textContent = pendingOrders.length;
+      document.getElementById('kpiPendingOrdersAmount').textContent = `${clp(pendingOrdersTotal)} por entregar`;
+
+      const ordersBadge = document.getElementById('navOrdersBadge');
+      if (pendingOrders.length > 0) {
+        ordersBadge.textContent = pendingOrders.length;
+        ordersBadge.classList.remove('hidden');
+      } else {
+        ordersBadge.classList.add('hidden');
+      }
+
+      const lowStock = state.products.filter(p => Number(p.stock) <= Number(p.minStock || 0));
+      document.getElementById('kpiStockAlertCount').textContent = lowStock.length;
+      document.getElementById('kpiProductos').textContent = `de ${state.products.length} productos`;
+
+      const stockBadge = document.getElementById('navLowStockBadge');
+      if (lowStock.length > 0) {
+        stockBadge.textContent = lowStock.length;
+        stockBadge.classList.remove('hidden');
+        document.getElementById('lowStockBanner').classList.remove('hidden');
+        document.getElementById('lowStockListText').textContent = lowStock.map(p => `${p.name} (${fmtQty(p.stock)} ${p.unit})`).join(' · ');
+      } else {
+        stockBadge.classList.add('hidden');
+        document.getElementById('lowStockBanner').classList.add('hidden');
+      }
+
+      const fiados = state.sales.filter(s => s.status === 'Fiado');
+      const totalFiado = fiados.reduce((a, b) => a + Number(b.amount || 0), 0);
+      const fiadoBadge = document.getElementById('navFiadoBadge');
+      if (fiados.length > 0) {
+        fiadoBadge.textContent = fiados.length;
+        fiadoBadge.classList.remove('hidden');
+        document.getElementById('fiadoBanner').classList.remove('hidden');
+        document.getElementById('fiadoSummaryText').textContent = `${fiados.length} venta${fiados.length === 1 ? '' : 's'} pendiente${fiados.length === 1 ? '' : 's'} por ${clp(totalFiado)}.`;
+      } else {
+        fiadoBadge.classList.add('hidden');
+        document.getElementById('fiadoBanner').classList.add('hidden');
+      }
+
+      // Últimos movimientos
+      const combined = [
+        ...state.sales.map(s => ({
+          type: 'sale', date: s.date,
+          title: `${s.customer || 'Venta'} (${(s.items || []).length} prod.)`,
+          amount: Number(s.amount),
+          meta: `${s.paymentMethod || 'Efectivo'} · ${s.origin || 'Feria'}`
+        })),
+        ...state.expenses.map(e => ({ type: 'expense', date: e.date, title: e.description, amount: Number(e.amount), meta: e.category })),
+      ].sort((a, b) => (b.date || '').localeCompare(a.date || '')).slice(0, 6);
+
+      const recEl = document.getElementById('recentMovements');
+      recEl.innerHTML = combined.length === 0
+        ? `<p class="text-xs text-tierra-600 text-center py-8">Aún no hay movimientos registrados.</p>`
+        : combined.map(m => `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-tierra-50 border border-tierra-100">
+            <div class="min-w-0 pr-2">
+              <p class="text-xs font-medium text-tierra-900 truncate">${escapeHtml(m.title)}</p>
+              <p class="text-[11px] text-tierra-600 truncate">${m.date} · ${escapeHtml(m.meta)}</p>
+            </div>
+            <span class="text-xs font-semibold whitespace-nowrap ${m.type === 'sale' ? 'text-bosque-600' : 'text-terracota-600'}">
+              ${m.type === 'sale' ? '+' : '-'}${clp(m.amount)}
+            </span>
+          </div>
+        `).join('');
+
+      // Gráfico últimos 6 meses
+      const labels = [], salesSeries = [], expSeries = [];
+      for (let i = 5; i >= 0; i--) {
+        const dt = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+        labels.push(dt.toLocaleDateString('es-CL', { month: 'short' }));
+        salesSeries.push(state.sales.filter(s => (s.date || '').startsWith(key)).reduce((a, b) => a + Number(b.amount || 0), 0));
+        expSeries.push(state.expenses.filter(e => (e.date || '').startsWith(key)).reduce((a, b) => a + Number(b.amount || 0), 0));
+      }
+
+      const ctx = document.getElementById('financeChart').getContext('2d');
+      if (financeChart) financeChart.destroy();
+      financeChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: 'Ingresos', data: salesSeries, backgroundColor: '#3A7D44', borderRadius: 6, maxBarThickness: 28 },
+            { label: 'Gastos', data: expSeries, backgroundColor: '#C86D51', borderRadius: 6, maxBarThickness: 28 },
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', align: 'end', labels: { boxWidth: 12, usePointStyle: true } },
+            tooltip: { callbacks: { label: c => `${c.dataset.label}: ${clp(c.raw)}` } }
+          },
+          scales: {
+            y: { beginAtZero: true, grid: { color: '#f0ece2' }, ticks: { callback: v => clp(v) } },
+            x: { grid: { display: false } }
+          }
+        }
+      });
+    }
+
+    // ===================== SELECTORES DE PRODUCTOS =====================
+    function populateProductSelects() {
+      const options = state.products.map(p =>
+        `<option value="${p.id}">${escapeHtml(p.name)} (${fmtQty(p.stock)} ${p.unit} · ${clp(p.price)}/${p.unit})</option>`
+      ).join('');
+      document.getElementById('saleProductSelect').innerHTML =
+        `<option value="">-- Seleccionar producto --</option>` + options + `<option value="__custom__">+ Producto libre (no inventariado)</option>`;
+      document.getElementById('orderProductSelect').innerHTML =
+        `<option value="">-- Seleccionar verdura --</option>` + options;
+    }
+
+    // ===================== PEDIDOS =====================
+    document.getElementById('orderProductSelect').addEventListener('change', (e) => {
+      const prod = state.products.find(p => p.id === e.target.value);
+      if (prod) {
+        document.getElementById('orderPriceInput').value = prod.price;
+        document.getElementById('orderUnitHint').textContent = `(${prod.unit})`;
+      } else {
+        document.getElementById('orderPriceInput').value = '';
+        document.getElementById('orderUnitHint').textContent = '';
+      }
+    });
+
+    function renderOrderCart() {
+      const list = document.getElementById('orderCartList');
+      if (orderCart.length === 0) {
+        list.innerHTML = `<p class="text-xs text-tierra-600 py-3 text-center">Aún no agregas verduras a este pedido.</p>`;
+      } else {
+        list.innerHTML = orderCart.map((it, idx) => `
+          <div class="flex items-center justify-between py-2 text-xs">
+            <div>
+              <span class="font-medium text-tierra-900">${escapeHtml(it.name)}</span>
+              <span class="text-tierra-600"> · ${fmtQty(it.qty)} ${escapeHtml(it.unit)} × ${clp(it.unitPrice)}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-semibold text-bosque-700">${clp(it.subtotal)}</span>
+              <button type="button" onclick="removeOrderItem(${idx})" class="text-terracota-600 hover:underline">Quitar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const total = orderCart.reduce((a, b) => a + b.subtotal, 0);
+      document.getElementById('orderCartTotal').textContent = clp(total);
+    }
+
+    window.removeOrderItem = (idx) => {
+      orderCart.splice(idx, 1);
+      renderOrderCart();
+    };
+
+    document.getElementById('addOrderItemBtn').addEventListener('click', () => {
+      const prodId = document.getElementById('orderProductSelect').value;
+      const prod = state.products.find(p => p.id === prodId);
+      if (!prod) return showToast('Selecciona una verdura para agregar');
+      const qty = Math.max(0.01, Number(document.getElementById('orderQtyInput').value) || 0);
+      const unitPrice = Math.max(0, Number(document.getElementById('orderPriceInput').value) || prod.price);
+      orderCart.push({
+        productId: prod.id,
+        name: prod.name,
+        unit: prod.unit,
+        qty,
+        unitPrice,
+        subtotal: Math.round(qty * unitPrice)
+      });
+      document.getElementById('orderQtyInput').value = 1;
+      renderOrderCart();
+    });
+
+    function resetOrderForm() {
+      document.getElementById('orderForm').reset();
+      document.getElementById('editOrderId').value = '';
+      document.getElementById('orderDate').value = todayStr();
+      document.getElementById('orderUnitHint').textContent = '';
+      document.getElementById('orderFormTitle').textContent = 'Crear nuevo pedido';
+      document.getElementById('orderSubmitBtn').textContent = 'Guardar Pedido';
+      document.getElementById('cancelOrderEditBtn').classList.add('hidden');
+      orderCart = [];
+      renderOrderCart();
+    }
+    document.getElementById('cancelOrderEditBtn').addEventListener('click', resetOrderForm);
+
+    document.getElementById('orderForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (orderCart.length === 0) return showToast('Agrega al menos una verdura al pedido');
+      const editId = document.getElementById('editOrderId').value;
+      const total = orderCart.reduce((a, b) => a + b.subtotal, 0);
+      const existing = editId ? state.orders.find(o => o.id === editId) : null;
+      const order = {
+        id: editId || uid(),
+        date: document.getElementById('orderDate').value,
+        customer: document.getElementById('orderCustomer').value.trim(),
+        note: document.getElementById('orderNote').value.trim(),
+        status: existing ? existing.status : 'Pendiente',
+        items: [...orderCart],
+        total
+      };
+      if (editId) {
+        const idx = state.orders.findIndex(o => o.id === editId);
+        if (idx >= 0) state.orders[idx] = order;
+        showToast('Pedido actualizado');
+      } else {
+        state.orders.unshift(order);
+        showToast('Pedido registrado');
+      }
+      saveState(); resetOrderForm(); renderAll();
+    });
+
+    function renderOrders() {
+      const q = document.getElementById('ordersSearch').value.toLowerCase();
+      const st = document.getElementById('ordersStatusFilter').value;
+      const filtered = state.orders
+        .filter(o =>
+          (!st || o.status === st) &&
+          (!q || `${o.customer} ${o.note || ''} ${(o.items || []).map(i => i.name).join(' ')}`.toLowerCase().includes(q))
+        )
+        .sort((a, b) => {
+          const rank = { Pendiente: 0, Listo: 1, Entregado: 2 };
+          return (rank[a.status] - rank[b.status]) || (b.date || '').localeCompare(a.date || '');
+        });
+
+      const listEl = document.getElementById('ordersList');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="md:col-span-2 bg-white rounded-2xl border border-tierra-200 p-8 text-center text-xs text-tierra-600">No hay pedidos para mostrar.</div>`;
+        return;
+      }
+      listEl.innerHTML = filtered.map(o => {
+        let badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-100 text-amber-800">Pendiente</span>`;
+        if (o.status === 'Listo') badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-bosque-100 text-bosque-700">Listo</span>`;
+        if (o.status === 'Entregado') badge = `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-tierra-100 text-tierra-600">Entregado</span>`;
+
+        return `
+          <div class="bg-white rounded-2xl border border-tierra-200/80 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h4 class="font-semibold text-tierra-900">${escapeHtml(o.customer)}</h4>
+                  <p class="text-[11px] text-tierra-600">Entrega: ${o.date}${o.note ? ` · ${escapeHtml(o.note)}` : ''}</p>
+                </div>
+                ${badge}
+              </div>
+              <div class="bg-tierra-50 rounded-xl p-3 space-y-1 text-xs">
+                ${(o.items || []).map(i => `
+                  <div class="flex justify-between">
+                    <span class="text-tierra-800">${fmtQty(i.qty)} ${escapeHtml(i.unit)} ${escapeHtml(i.name)}</span>
+                    <span class="font-medium text-tierra-900">${clp(i.subtotal)}</span>
+                  </div>
+                `).join('')}
+                <div class="flex justify-between pt-1.5 mt-1.5 border-t border-tierra-200 font-bold text-sm">
+                  <span>Total</span>
+                  <span class="text-bosque-700">${clp(o.total)}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <div class="flex gap-2">
+                ${o.status === 'Pendiente' ? `<button onclick="setOrderStatus('${o.id}','Listo')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-bosque-50 text-bosque-700 hover:bg-bosque-100">Marcar Listo</button>` : ''}
+                ${o.status !== 'Entregado' ? `<button onclick="openDeliverModal('${o.id}')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-bosque-600 text-white hover:bg-bosque-700">Marcar Entregado</button>` : ''}
+                ${o.status === 'Entregado' && o.saleId ? `<button onclick="openReceiptBySaleId('${o.saleId}')" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-bosque-50 text-bosque-700 hover:bg-bosque-100">Ver Boleta</button>` : ''}
+              </div>
+              <div class="flex gap-2">
+                ${o.status !== 'Entregado' ? `<button onclick="editOrder('${o.id}')" class="text-xs text-tierra-800 hover:underline">Editar</button>` : ''}
+                <button onclick="deleteOrder('${o.id}')" class="text-xs text-terracota-600 hover:underline">Eliminar</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.setOrderStatus = (id, status) => {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      o.status = status;
+      saveState(); renderAll(); showToast(`Pedido marcado como ${status}`);
+    };
+
+    window.editOrder = (id) => {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      document.getElementById('editOrderId').value = o.id;
+      document.getElementById('orderCustomer').value = o.customer;
+      document.getElementById('orderNote').value = o.note || '';
+      document.getElementById('orderDate').value = o.date;
+      orderCart = JSON.parse(JSON.stringify(o.items || []));
+      document.getElementById('orderFormTitle').textContent = 'Editar pedido';
+      document.getElementById('orderSubmitBtn').textContent = 'Actualizar Pedido';
+      document.getElementById('cancelOrderEditBtn').classList.remove('hidden');
+      renderOrderCart();
+      document.getElementById('orderForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    window.deleteOrder = (id) => {
+      askConfirm('Eliminar pedido', '¿Seguro que deseas eliminar este pedido?', () => {
+        state.orders = state.orders.filter(o => o.id !== id);
+        saveState(); renderAll(); showToast('Pedido eliminado');
+      });
+    };
+
+    let deliveringOrderId = null;
+    window.openDeliverModal = (id) => {
+      const o = state.orders.find(x => x.id === id);
+      if (!o) return;
+      deliveringOrderId = id;
+      document.getElementById('deliverOrderInfo').textContent = `Pedido de ${o.customer} por ${clp(o.total)}. Se registrará en Ventas y se descontará el stock automáticamente.`;
+      document.getElementById('deliverOrderModal').classList.remove('hidden');
+      document.getElementById('deliverOrderModal').classList.add('flex');
+    };
+    document.getElementById('deliverCancelBtn').addEventListener('click', () => {
+      document.getElementById('deliverOrderModal').classList.add('hidden');
+      document.getElementById('deliverOrderModal').classList.remove('flex');
+      deliveringOrderId = null;
+    });
+    document.getElementById('deliverConfirmBtn').addEventListener('click', () => {
+      const o = state.orders.find(x => x.id === deliveringOrderId);
+      if (!o) return;
+      const method = document.getElementById('deliverPaymentMethod').value;
+      const status = document.getElementById('deliverPaymentStatus').value;
+
+      // Crear venta automática y descontar stock
+      const folio = state.nextFolio++;
+      const sale = {
+        id: uid(),
+        folio,
+        date: todayStr(),
+        time: nowTimeStr(),
+        customer: o.customer,
+        origin: 'Pedido',
+        paymentMethod: method,
+        status,
+        items: JSON.parse(JSON.stringify(o.items || [])),
+        amount: o.total
+      };
+      sale.items.forEach(it => {
+        if (it.productId) {
+          const prod = state.products.find(p => p.id === it.productId);
+          if (prod) prod.stock = Math.max(0, Math.round((Number(prod.stock) - Number(it.qty)) * 100) / 100);
+        }
+      });
+
+      state.sales.unshift(sale);
+      o.status = 'Entregado';
+      o.saleId = sale.id;
+
+      document.getElementById('deliverOrderModal').classList.add('hidden');
+      document.getElementById('deliverOrderModal').classList.remove('flex');
+      deliveringOrderId = null;
+
+      saveState(); renderAll();
+      showToast('Pedido entregado y venta registrada');
+      openReceiptModal(sale);
+    });
+
+    document.getElementById('ordersSearch').addEventListener('input', renderOrders);
+    document.getElementById('ordersStatusFilter').addEventListener('change', renderOrders);
+
+    // ===================== VENTAS MULTI-PRODUCTO =====================
+    document.getElementById('saleProductSelect').addEventListener('change', (e) => {
+      const val = e.target.value;
+      const customWrap = document.getElementById('saleCustomNameWrap');
+      if (val === '__custom__') {
+        customWrap.classList.remove('hidden');
+        document.getElementById('saleUnitPrice').value = '';
+        document.getElementById('saleUnitHint').textContent = '';
+      } else {
+        customWrap.classList.add('hidden');
+        const prod = state.products.find(p => p.id === val);
+        if (prod) {
+          document.getElementById('saleUnitPrice').value = prod.price;
+          document.getElementById('saleUnitHint').textContent = `(${prod.unit})`;
+        } else {
+          document.getElementById('saleUnitPrice').value = '';
+          document.getElementById('saleUnitHint').textContent = '';
+        }
+      }
+    });
+
+    function renderSaleCart() {
+      const list = document.getElementById('saleCartList');
+      if (saleCart.length === 0) {
+        list.innerHTML = `<p class="text-xs text-tierra-600 py-3 text-center">Agrega uno o más productos a la venta.</p>`;
+      } else {
+        list.innerHTML = saleCart.map((it, idx) => `
+          <div class="flex items-center justify-between py-2 text-xs">
+            <div>
+              <span class="font-medium text-tierra-900">${escapeHtml(it.name)}</span>
+              <span class="text-tierra-600"> · ${fmtQty(it.qty)} ${escapeHtml(it.unit)} × ${clp(it.unitPrice)}</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-semibold text-bosque-700">${clp(it.subtotal)}</span>
+              <button type="button" onclick="removeSaleItem(${idx})" class="text-terracota-600 hover:underline">Quitar</button>
+            </div>
+          </div>
+        `).join('');
+      }
+      const total = saleCart.reduce((a, b) => a + b.subtotal, 0);
+      document.getElementById('saleCartTotal').textContent = clp(total);
+    }
+
+    window.removeSaleItem = (idx) => {
+      saleCart.splice(idx, 1);
+      renderSaleCart();
+    };
+
+    document.getElementById('addSaleItemBtn').addEventListener('click', () => {
+      const val = document.getElementById('saleProductSelect').value;
+      const qty = Math.max(0.01, Number(document.getElementById('saleQty').value) || 0);
+      const unitPrice = Math.max(0, Number(document.getElementById('saleUnitPrice').value) || 0);
+
+      if (val === '__custom__') {
+        const name = document.getElementById('saleCustomName').value.trim();
+        if (!name) return showToast('Escribe el nombre del producto libre');
+        saleCart.push({ productId: null, name, unit: 'unid.', qty, unitPrice, subtotal: Math.round(qty * unitPrice) });
+        document.getElementById('saleCustomName').value = '';
+      } else {
+        const prod = state.products.find(p => p.id === val);
+        if (!prod) return showToast('Selecciona un producto para agregar');
+        saleCart.push({ productId: prod.id, name: prod.name, unit: prod.unit, qty, unitPrice: unitPrice || prod.price, subtotal: Math.round(qty * (unitPrice || prod.price)) });
+      }
+      document.getElementById('saleQty').value = 1;
+      renderSaleCart();
+    });
+
+    document.getElementById('saleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (saleCart.length === 0) return showToast('Agrega al menos un producto antes de guardar');
+      const total = saleCart.reduce((a, b) => a + b.subtotal, 0);
+      const folio = state.nextFolio++;
+      const sale = {
+        id: uid(),
+        folio,
+        date: document.getElementById('saleDate').value,
+        time: nowTimeStr(),
+        customer: document.getElementById('saleCustomer').value.trim() || 'Cliente general',
+        origin: document.getElementById('saleOrigin').value,
+        paymentMethod: document.getElementById('salePaymentMethod').value,
+        status: document.getElementById('saleStatus').value,
+        items: [...saleCart],
+        amount: total
+      };
+      sale.items.forEach(it => {
+        if (it.productId) {
+          const prod = state.products.find(p => p.id === it.productId);
+          if (prod) prod.stock = Math.max(0, Math.round((Number(prod.stock) - Number(it.qty)) * 100) / 100);
+        }
+      });
+
+      state.sales.unshift(sale);
+      saveState();
+      saleCart = [];
+      e.target.reset();
+      document.getElementById('saleDate').value = todayStr();
+      document.getElementById('saleCustomNameWrap').classList.add('hidden');
+      document.getElementById('saleUnitHint').textContent = '';
+      renderSaleCart();
+      renderAll();
+      showToast(`Venta registrada (${fmtFolio(folio)})`);
+      openReceiptModal(sale);
+    });
+
+    function methodBadge(method) {
+      if (method === 'Transferencia') return `<span class="px-2 py-0.5 rounded-full text-[11px] bg-blue-50 text-blue-700 font-medium">Transferencia</span>`;
+      if (method === 'Tarjeta') return `<span class="px-2 py-0.5 rounded-full text-[11px] bg-purple-50 text-purple-700 font-medium">Tarjeta</span>`;
+      return `<span class="px-2 py-0.5 rounded-full text-[11px] bg-bosque-50 text-bosque-700 font-medium">Efectivo</span>`;
+    }
+
+    function renderSales() {
+      const q = document.getElementById('salesSearch').value.toLowerCase();
+      const m = document.getElementById('salesMonthFilter').value;
+      const st = document.getElementById('salesStatusFilter').value;
+      const pm = document.getElementById('salesMethodFilter').value;
+      const filtered = state.sales
+        .filter(s => {
+          const itemsText = (s.items || []).map(i => i.name).join(' ');
+          return (!m || (s.date || '').startsWith(m)) &&
+            (!st || s.status === st) &&
+            (!pm || (s.paymentMethod || 'Efectivo') === pm) &&
+            (!q || `${s.customer || ''} ${fmtFolio(s.folio)} ${itemsText}`.toLowerCase().includes(q));
+        })
+        .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.folio || 0) - (a.folio || 0));
+
+      const tbody = document.getElementById('salesTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-8 text-center text-tierra-600 text-xs">No hay ventas para mostrar.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(s => {
+        const itemsSummary = (s.items || []).map(i => `${fmtQty(i.qty)} ${i.unit} ${i.name}`).join(', ');
+        return `
+          <tr class="hover:bg-tierra-50/70">
+            <td class="px-4 py-3 whitespace-nowrap">
+              <p class="text-xs font-semibold text-tierra-900">${fmtFolio(s.folio)}</p>
+              <p class="text-[11px] text-tierra-600">${s.date}</p>
+            </td>
+            <td class="px-4 py-3 max-w-xs">
+              <p class="font-medium text-tierra-900 truncate" title="${escapeHtml(itemsSummary)}">${escapeHtml(itemsSummary || 'Venta')}</p>
+              <p class="text-[11px] text-tierra-600 truncate">${escapeHtml(s.customer || 'Cliente general')}</p>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap text-xs text-tierra-600">${escapeHtml(s.origin || 'Venta en Feria')}</td>
+            <td class="px-4 py-3 whitespace-nowrap">${methodBadge(s.paymentMethod)}</td>
+            <td class="px-4 py-3 whitespace-nowrap">
+              ${s.status === 'Fiado'
+                ? `<span class="px-2 py-0.5 rounded-full text-[11px] bg-terracota-100 text-terracota-700 font-medium">Fiado</span>`
+                : `<span class="px-2 py-0.5 rounded-full text-[11px] bg-bosque-50 text-bosque-700 font-medium">Pagado</span>`}
+            </td>
+            <td class="px-4 py-3 text-right font-semibold text-bosque-700 whitespace-nowrap">${clp(s.amount)}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+              <button onclick="openReceiptBySaleId('${s.id}')" class="text-xs font-medium text-bosque-700 hover:underline">Boleta</button>
+              ${s.status === 'Fiado' ? `<button onclick="markSalePaid('${s.id}')" class="text-xs font-medium text-blue-700 hover:underline">Pagar</button>` : ''}
+              <button onclick="deleteSale('${s.id}')" class="text-xs text-terracota-600 hover:underline">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    window.markSalePaid = (id) => {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      s.status = 'Pagado';
+      saveState(); renderAll(); showToast('Venta marcada como pagada');
+    };
+
+    window.deleteSale = (id) => {
+      const s = state.sales.find(x => x.id === id);
+      if (!s) return;
+      askConfirm('Eliminar venta', '¿Eliminar esta venta y reponer los productos al inventario?', () => {
+        (s.items || []).forEach(it => {
+          if (it.productId) {
+            const prod = state.products.find(p => p.id === it.productId);
+            if (prod) prod.stock = Math.round((Number(prod.stock) + Number(it.qty)) * 100) / 100;
+          }
+        });
+        state.sales = state.sales.filter(x => x.id !== id);
+        saveState(); renderAll(); showToast('Venta eliminada');
+      });
+    };
+
+    document.getElementById('salesSearch').addEventListener('input', renderSales);
+    document.getElementById('salesMethodFilter').addEventListener('change', renderSales);
+    document.getElementById('salesStatusFilter').addEventListener('change', renderSales);
+    document.getElementById('salesMonthFilter').addEventListener('change', renderSales);
+
+    // ===================== BOLETA =====================
+    function openReceiptModal(sale) {
+      currentReceiptSale = sale;
+      document.getElementById('rcpFolio').textContent = `Boleta ${fmtFolio(sale.folio)}`;
+      document.getElementById('rcpDate').textContent = `${sale.date}${sale.time ? ' ' + sale.time : ''}`;
+      document.getElementById('rcpCustomer').textContent = sale.customer || 'Cliente general';
+      document.getElementById('rcpOrigin').textContent = sale.origin || 'Venta en Feria';
+      document.getElementById('rcpPayment').textContent = sale.paymentMethod || 'Efectivo';
+      document.getElementById('rcpStatus').textContent = sale.status || 'Pagado';
+      document.getElementById('rcpTotal').textContent = clp(sale.amount);
+      document.getElementById('rcpItems').innerHTML = (sale.items || []).map(it => `
+        <div class="flex justify-between gap-2">
+          <div>
+            <p class="font-medium text-tierra-900">${escapeHtml(it.name)}</p>
+            <p class="text-[11px] text-tierra-600">${fmtQty(it.qty)} ${escapeHtml(it.unit)} × ${clp(it.unitPrice)}</p>
+          </div>
+          <span class="font-semibold whitespace-nowrap">${clp(it.subtotal)}</span>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    window.openReceiptBySaleId = (id) => {
+      const s = state.sales.find(x => x.id === id);
+      if (s) openReceiptModal(s);
+    };
+
+    window.closeReceiptModal = () => {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+
+    document.getElementById('copyWhatsappBtn').addEventListener('click', () => {
+      if (!currentReceiptSale) return;
+      const s = currentReceiptSale;
+      const lines = [
+        `*MANOS DE TIERRA* 🌱`,
+        `Boleta ${fmtFolio(s.folio)} · ${s.date}`,
+        `Cliente: ${s.customer || 'Cliente general'}`,
+        `Origen: ${s.origin || 'Venta en Feria'}`,
+        `Pago: ${s.paymentMethod || 'Efectivo'} (${s.status || 'Pagado'})`,
+        `------------------------`,
+        ...(s.items || []).map(i => `• ${fmtQty(i.qty)} ${i.unit} ${i.name}: ${clp(i.subtotal)}`),
+        `------------------------`,
+        `*TOTAL: ${clp(s.amount)}*`,
+        `¡Gracias por tu compra!`,
+      ];
+      const text = lines.join('\n');
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast('Resumen copiado para WhatsApp');
+    });
+
+    // ===================== GASTOS =====================
+    function resetExpenseForm() {
+      document.getElementById('expenseForm').reset();
+      document.getElementById('editExpenseId').value = '';
+      document.getElementById('expenseDate').value = todayStr();
+      document.getElementById('expenseFormTitle').textContent = 'Registrar nuevo gasto';
+      document.getElementById('expenseSubmitBtn').textContent = 'Guardar Gasto';
+      document.getElementById('cancelExpenseEditBtn').classList.add('hidden');
+    }
+    document.getElementById('cancelExpenseEditBtn').addEventListener('click', resetExpenseForm);
+
+    document.getElementById('expenseForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editExpenseId').value;
+      const item = {
+        id: editId || uid(),
+        date: document.getElementById('expenseDate').value,
+        description: document.getElementById('expenseDesc').value.trim(),
+        category: document.getElementById('expenseCategory').value,
+        amount: Math.max(0, Number(document.getElementById('expenseAmount').value) || 0),
+      };
+      if (editId) {
+        const idx = state.expenses.findIndex(x => x.id === editId);
+        if (idx >= 0) state.expenses[idx] = item;
+        showToast('Gasto actualizado');
+      } else {
+        state.expenses.unshift(item);
+        showToast('Gasto registrado');
+      }
+      saveState(); resetExpenseForm(); renderAll();
+    });
+
+    function renderExpenses() {
+      const q = document.getElementById('expensesSearch').value.toLowerCase();
+      const m = document.getElementById('expensesMonthFilter').value;
+      const cat = document.getElementById('expensesCategoryFilter').value;
+      const filtered = state.expenses
+        .filter(e =>
+          (!m || (e.date || '').startsWith(m)) &&
+          (!cat || e.category === cat) &&
+          (!q || `${e.description} ${e.category}`.toLowerCase().includes(q))
+        )
+        .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+      const tbody = document.getElementById('expensesTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-tierra-600 text-xs">No hay gastos para mostrar.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(e => `
+        <tr class="hover:bg-tierra-50/70">
+          <td class="px-4 py-3 whitespace-nowrap text-tierra-600 text-xs">${e.date}</td>
+          <td class="px-4 py-3 font-medium text-tierra-900">${escapeHtml(e.description)}</td>
+          <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] bg-terracota-50 text-terracota-700">${escapeHtml(e.category)}</span></td>
+          <td class="px-4 py-3 text-right font-semibold text-terracota-600 whitespace-nowrap">${clp(e.amount)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+            <button onclick="editExpense('${e.id}')" class="text-xs text-tierra-800 hover:underline">Editar</button>
+            <button onclick="deleteExpense('${e.id}')" class="text-xs text-terracota-600 hover:underline">Eliminar</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    window.editExpense = (id) => {
+      const e = state.expenses.find(x => x.id === id);
+      if (!e) return;
+      document.getElementById('editExpenseId').value = e.id;
+      document.getElementById('expenseDate').value = e.date;
+      document.getElementById('expenseDesc').value = e.description;
+      document.getElementById('expenseCategory').value = e.category;
+      document.getElementById('expenseAmount').value = e.amount;
+      document.getElementById('expenseFormTitle').textContent = 'Editar gasto';
+      document.getElementById('expenseSubmitBtn').textContent = 'Actualizar Gasto';
+      document.getElementById('cancelExpenseEditBtn').classList.remove('hidden');
+      document.getElementById('expenseForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    window.deleteExpense = (id) => {
+      askConfirm('Eliminar gasto', '¿Seguro que deseas eliminar este gasto?', () => {
+        state.expenses = state.expenses.filter(e => e.id !== id);
+        saveState(); renderAll(); showToast('Gasto eliminado');
+      });
+    };
+    document.getElementById('expensesSearch').addEventListener('input', renderExpenses);
+    document.getElementById('expensesCategoryFilter').addEventListener('change', renderExpenses);
+    document.getElementById('expensesMonthFilter').addEventListener('change', renderExpenses);
+
+    // ===================== INVENTARIO (SIMPLIFICADO) =====================
+    function resetProductForm() {
+      document.getElementById('productForm').reset();
+      document.getElementById('editProductId').value = '';
+      document.getElementById('prodMinStock').value = 3;
+      document.getElementById('productFormTitle').textContent = 'Agregar verdura / producto';
+      document.getElementById('productSubmitBtn').textContent = 'Guardar Producto';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+    document.getElementById('cancelEditBtn').addEventListener('click', resetProductForm);
+
+    document.getElementById('productForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('editProductId').value;
+      const item = {
+        id: editId || uid(),
+        name: document.getElementById('prodName').value.trim(),
+        unit: document.getElementById('prodUnit').value,
+        price: Math.max(0, Number(document.getElementById('prodPrice').value) || 0),
+        stock: Math.max(0, Number(document.getElementById('prodStock').value) || 0),
+        minStock: Math.max(0, Number(document.getElementById('prodMinStock').value) || 0),
+      };
+      if (editId) {
+        const idx = state.products.findIndex(p => p.id === editId);
+        if (idx >= 0) state.products[idx] = item;
+        showToast('Producto actualizado');
+      } else {
+        state.products.unshift(item);
+        showToast('Producto agregado al stock');
+      }
+      saveState(); resetProductForm(); renderAll();
+    });
+
+    function renderInventory() {
+      const q = document.getElementById('inventorySearch').value.toLowerCase();
+      const filtered = state.products.filter(p => !q || `${p.name} ${p.unit}`.toLowerCase().includes(q));
+      const tbody = document.getElementById('inventoryTableBody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-tierra-600 text-xs">No hay productos registrados.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = filtered.map(p => {
+        let badge = `<span class="px-2 py-0.5 rounded-full text-[11px] bg-bosque-50 text-bosque-700 font-medium">Disponible</span>`;
+        if (p.stock <= 0) badge = `<span class="px-2 py-0.5 rounded-full text-[11px] bg-terracota-100 text-terracota-700 font-medium">Agotado</span>`;
+        else if (p.stock <= (p.minStock || 0)) badge = `<span class="px-2 py-0.5 rounded-full text-[11px] bg-amber-100 text-amber-800 font-medium">Stock bajo</span>`;
+
+        return `
+          <tr class="hover:bg-tierra-50/70">
+            <td class="px-4 py-3 font-medium text-tierra-900">${escapeHtml(p.name)}</td>
+            <td class="px-4 py-3 text-tierra-600">${escapeHtml(p.unit)}</td>
+            <td class="px-4 py-3 text-right font-semibold text-bosque-700 whitespace-nowrap">${clp(p.price)}</td>
+            <td class="px-4 py-3 text-center whitespace-nowrap">
+              <div class="inline-flex items-center gap-1.5">
+                <button onclick="adjustStock('${p.id}', -1)" class="w-6 h-6 rounded-md bg-tierra-100 hover:bg-tierra-200 font-bold text-xs">-</button>
+                <span class="min-w-[3.6rem] text-center font-semibold text-xs">${fmtQty(p.stock)} ${escapeHtml(p.unit)}</span>
+                <button onclick="adjustStock('${p.id}', 1)" class="w-6 h-6 rounded-md bg-tierra-100 hover:bg-tierra-200 font-bold text-xs">+</button>
+              </div>
+            </td>
+            <td class="px-4 py-3 whitespace-nowrap">${badge}</td>
+            <td class="px-4 py-3 text-right whitespace-nowrap space-x-2">
+              <button onclick="editProduct('${p.id}')" class="text-xs text-tierra-800 hover:underline">Editar</button>
+              <button onclick="deleteProduct('${p.id}')" class="text-xs text-terracota-600 hover:underline">Eliminar</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+    window.adjustStock = (id, delta) => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      p.stock = Math.max(0, Math.round((Number(p.stock) + delta) * 100) / 100);
+      saveState(); renderAll();
+    };
+    window.editProduct = (id) => {
+      const p = state.products.find(x => x.id === id);
+      if (!p) return;
+      document.getElementById('editProductId').value = p.id;
+      document.getElementById('prodName').value = p.name;
+      document.getElementById('prodUnit').value = p.unit;
+      document.getElementById('prodPrice').value = p.price;
+      document.getElementById('prodStock').value = p.stock;
+      document.getElementById('prodMinStock').value = p.minStock || 0;
+      document.getElementById('productFormTitle').textContent = 'Editar producto';
+      document.getElementById('productSubmitBtn').textContent = 'Actualizar Producto';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      document.getElementById('productForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+    window.deleteProduct = (id) => {
+      askConfirm('Eliminar producto', '¿Seguro que deseas eliminar esta verdura del inventario?', () => {
+        state.products = state.products.filter(p => p.id !== id);
+        saveState(); renderAll(); showToast('Producto eliminado');
+      });
+    };
+    document.getElementById('inventorySearch').addEventListener('input', renderInventory);
+
+    // ===================== EXPORTAR / IMPORTAR / LIMPIAR =====================
+    function downloadFile(filename, content, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename; a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      downloadFile(`manos-de-tierra-respaldo-${todayStr()}.json`, JSON.stringify(state, null, 2), 'application/json');
+      showToast('Respaldo JSON descargado');
+    });
+
+    document.getElementById('importJsonInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed.products) || !Array.isArray(parsed.sales) || !Array.isArray(parsed.expenses)) {
+            throw new Error('Formato inválido');
+          }
+          askConfirm('Importar respaldo', 'Esto reemplazará los datos actuales por los del archivo JSON. ¿Deseas continuar?', () => {
+            parsed.orders = parsed.orders || [];
+            parsed.nextFolio = parsed.nextFolio || (parsed.sales.length + 1);
+            state = parsed;
+            saveState(); renderAll(); showToast('Respaldo importado con éxito');
+          });
+        } catch {
+          showToast('Error: el archivo JSON no es válido');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const rows = [['Tipo', 'Folio', 'Fecha', 'Cliente/Descripción', 'Detalle/Categoría', 'Canal', 'Pago', 'Estado', 'Monto CLP']];
+      state.sales.forEach(s => {
+        const det = (s.items || []).map(i => `${fmtQty(i.qty)} ${i.unit} ${i.name}`).join(' + ');
+        rows.push(['Venta', fmtFolio(s.folio), s.date, s.customer || '', det, s.origin || 'Venta en Feria', s.paymentMethod || 'Efectivo', s.status || 'Pagado', s.amount]);
+      });
+      state.expenses.forEach(e => rows.push(['Gasto', '', e.date, e.description, e.category, '', '', 'Pagado', -e.amount]));
+      const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(';')).join('\n');
+      downloadFile(`manos-de-tierra-movimientos-${todayStr()}.csv`, '\uFEFF' + csv, 'text/csv;charset=utf-8;');
+      showToast('CSV descargado (compatible con Excel)');
+    });
+
+    document.getElementById('clearDemoBtn').addEventListener('click', () => {
+      askConfirm('Limpiar todos los datos', 'Se borrarán los pedidos, ventas, gastos e inventario de ejemplo para comenzar en blanco. ¿Continuar?', () => {
+        state = { nextFolio: 1, products: [], sales: [], orders: [], expenses: [] };
+        saveState(); renderAll(); showToast('Datos limpiados');
+      });
+    });
+
+    // ===================== INICIALIZACIÓN =====================
+    function renderAll() {
+      populateProductSelects();
+      renderOrders();
+      renderSales();
+      renderExpenses();
+      renderInventory();
+      renderDashboard();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('saleDate').value = todayStr();
+      document.getElementById('orderDate').value = todayStr();
+      document.getElementById('expenseDate').value = todayStr();
+      renderOrderCart();
+      renderSaleCart();
+      renderAll();
+      switchTab('dashboard');
+    });
+  </script>
+</div>
